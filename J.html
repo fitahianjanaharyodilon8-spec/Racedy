@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport indispensable pour le responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jenny Parfait - CV</title>
+    <style>
+        /* Réinitialisation légère et police de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f4f4;  /* gris très clair pour mieux voir */
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Conteneur principal pour centrer le contenu */
+        .cv-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* En-tête avec titre et photo */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3688d7;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            color: #3688d7;
+            font-size: 2rem;  /* s'adapte à la taille de base */
+            margin: 0;
+            flex: 1;
+            text-align: center;
+        }
+
+        .photo {
+            max-width: 150px;
+            margin-left: 20px;
+        }
+
+        .photo img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Style des sections */
+        section {
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        h2 {
+            color: brown;
+            font-size: 1.8rem;
+            border-left: 6px solid #3688d7;
+            padding-left: 15px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Pour les listes et paragraphes */
+        h3, .section-content {
+            font-size: 1.2rem;
+            font-weight: normal;
+            margin-left: 20px;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 40px;
+        }
+
+        li, p {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        /* Petit ajustement pour les états civils (p) */
+        .etat-civil p {
+            margin-left: 20px;
+        }
+
+        /* RESPONSIVE : adaptations selon la largeur */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .cv-container {
+                padding: 15px;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .photo {
+                margin: 15px 0 0 0;
+                max-width: 130px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                border-left-width: 4px;
+                padding-left: 10px;
+            }
+
+            h3, .section-content {
+                font-size: 1.1rem;
+                margin-left: 10px;
+            }
+
+            ul {
+                padding-left: 25px;
+            }
+        }
+
+        /* Très petits écrans (smartphones <= 480px) */
+        @media screen and (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            li, p {
+                font-size: 1rem;
+            }
+
+            .photo {
+                max-width: 100px;
+            }
+        }
+
+        /* Impression : on peut retirer le fond et optimiser */
+        @media print {
+            body {
+                background: white;
+                padding: 0.5cm;
+            }
+            .cv-container {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- En-tête avec photo -->
+        <div class="header">
+            <h1>CURRICULUM VITAE (CV)</h1>
+            <div class="photo">
+                <!-- Remplacer 12.jpg par le chemin correct. 
+                     L'attribut alt décrit l'image. -->
+                <img src="Jenny.jpg" alt="Photo d'identité de Jenny Parfait">
+            </div>
+        </div>
+
+        <!-- ETAT CIVIL -->
+        <section>
+            <h2>ETAT CIVIL</h2>
+            <div class="etat-civil">
+                <p><strong>NOM :</strong> RAMANAMIDONA ANDRIANIAINA</p>
+                <p><strong>PRÉNOM :</strong> Jenny Parfait</p>
+                <p><strong>DATE DE NAISSANCE :</strong> 22 Janvier 2007</p>
+                <p><strong>LIEU DE NAISSANCE :</strong> Maternité ALAROBIA</p>
+                <p><strong>NATIONALITÉ :</strong> Malagasy</p>
+                <p><strong>FILS DE :</strong> ANDRIANAIVO RAMANAMIDONA Robin Marie</p>
+                <p><strong>ET DE :</strong> RAFARASOANIAINA Nadia</p>
+            </div>
+        </section>
+
+        <!-- DIPLÔMES OBTENUS -->
+        <section>
+            <h2>DIPLÔMES OBTENUS</h2>
+            <ul>
+                <li>CEPE en 2017 : Lycée Saint Joseph Alarobia Ambatomanga</li>
+                <li>BEPC en 2021 : Lycée Saint Joseph Alarobia Ambatomanga</li>
+                <li>BACCALAURÉAT série D en 2025 : Lycée Saint Joseph Alarobia Ambatomanga</li>
+            </ul>
+        </section>
+
+        <!-- APTITUDE LINGUISTIQUE -->
+        <section>
+            <h2>APTITUDE LINGUISTIQUE</h2>
+            <ul>
+                <li>Malagasy : Langue maternelle</li>
+                <li>Français : Lu, écrit</li>
+                <li>Anglais : Lu, écrit</li>
+            </ul>
+        </section>
+
+        <!-- CONNAISSANCE INFORMATIQUE -->
+        <section>
+            <h2>CONNAISSANCE INFORMATIQUE</h2>
+            <ul>
+                <li>Traitement de texte</li>
+                <li>Internet</li>
+            </ul>
+        </section>
+
+        <!-- COMPÉTENCES -->
+        <section>
+            <h2>COMPÉTENCES</h2>
+            <ul>
+                <li>Sérieux</li>
+                <li>Sociable</li>
+                <li>Dynamique</li>
+            </ul>
+        </section>
+
+        <!-- APTITUDE PARTICULIÈRE -->
+        <section>
+            <h2>APTITUDE PARTICULIÈRE</h2>
+            <ul>
+                <li>Sport : Football</li>
+            </ul>
+        </section>
+
+        <!-- CONTACTS -->
+        <section>
+            <h2>CONTACTS</h2>
+            <ul>
+                <li>0339151525</li>
+                <li>0386947015</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>
+</html>
+

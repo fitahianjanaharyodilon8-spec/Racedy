@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>titre</title>
+  <style>
+    /* RESET DE BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-image: url("Ch.jpg");
+      background-size: cover;         /* L'image couvre tout l'écran */
+      background-position: center;
+      background-attachment: fixed;    /* Optionnel : fixe le fond */
+      font-family: sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    main {
+      text-align: center;
+      max-width: 1200px;              /* Limite la largeur sur très grands écrans */
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    /* HEADER RESPONSIVE */
+    header {
+      background-color: rgba(0,0,0,0.5); /* Légère transparence pour voir le fond */
+      border: 2px solid CadetBlue;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;          /* Par défaut colonne (mobile) */
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Liens du header */
+    header a {
+      color: white;
+      text-decoration: none;
+      background-color: rgba(0,0,0,0.3);
+      padding: 8px 15px;
+      border-radius: 20px;
+      width: auto;
+      display: inline-block;
+      transition: background-color 0.3s;
+    }
+
+    header a:hover {
+      background-color: CadetBlue;
+    }
+
+    /* Sur écrans plus larges : liens en ligne */
+    @media (min-width: 600px) {
+      header {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      header a {
+        margin: 0 5px;
+      }
+    }
+
+    /* TYPOGRAPHIE AJUSTABLE */
+    h1 {
+      color: LightPink;
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      margin: 20px 0 10px;
+    }
+
+    h2 {
+      color: DeepPink;
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      margin: 15px 0;
+    }
+
+    h3 {
+      background-color: DeepPink;
+      border-radius: 20px;
+      padding: 10px 15px;
+      border: 2px solid;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      margin: 20px 0;
+      color: white; /* Pour contraste */
+    }
+
+    h5 {
+      background-color: CadetBlue;
+      border-radius: 20px;
+      border: 2px solid CadetBlue;
+      padding: 5px;
+      margin: 10px 0;
+    }
+
+    /* SECTIONS */
+    .rall h3 {
+      color: Khaki;
+      background-color: transparent; /* On enlève le fond rose pour laisser la couleur Khaki visible */
+      border: none;
+      padding: 0;
+    }
+
+    .wueld h3 {
+      color: BlueViolet;
+      background-color: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    /* Paragraphes */
+    p {
+      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      margin: 10px 0;
+    }
+
+    /* Couleurs de texte pour les paragraphes dans nav */
+    nav font[color="LawnGreen"] h3 p,
+    nav font[color="Cyan"] h2 p {
+      color: inherit; /* hérite de la couleur du font */
+    }
+
+    /* Adaptation des polices pour petits écrans */
+    @media (max-width: 480px) {
+      h1 { margin: 10px 0; }
+      header a {
+        width: 90%; /* liens prennent presque toute la largeur */
+      }
+    }
+
+    /* Gestion du marquee */
+    marquee {
+      font-size: inherit;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+    
+      <a href="Ceis.html">Ceis</a>
+    
+    </header>
+
+    <div>
+      <h1><marquee>LES MUSIQUES POUR TOUS..</marquee></h1>
+      <h3>Voir dans le site et téléchargez vous!</h3>
+      <h5></h5> <!-- laissé vide, mais peut être supprimé -->
+    </div>
+
+    <nav>
+      <section class="rall">
+        <h3>Plusieurs Musiques....</h3>
+        <font color="LawnGreen">
+          <h3><p>J'honneur a vous pour lire la musique...</p></h3>
+        </font>
+        <h2><p>c'est l'artiste de plus j'adorer depuis l'année.</p></h2>
+      </section>
+
+      <section class="wueld">
+        <h3>slow ou rithmique</h3>
+        <font color="Cyan">
+          <h2><p>VENEZ VOUS POUR TÉLÉCHARGER LE CHANSON</p></h2>
+        </font>
+      </section>
+    </nav>
+  </main>
+</body>
+</html>

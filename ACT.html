@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title>OCJ - Organisation des Chansons des Jeunes</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Reset de base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color:#ffb6f0;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Conteneur principal pour centrer le contenu */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto;
+    }
+
+    /* Section d'en-tête avec logo et titre */
+    .dark {
+      border-radius: 30px;
+      padding: 20px;
+      background: #3366aa; /* #36a */
+      color: #f0f00f;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .tt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sto {
+      height: 80px;
+      width: 80px;
+      border-radius: 50%;
+      border: 4px solid #09aacc;
+      object-fit: cover; /* pour que l'image remplisse bien le cadre */
+    }
+
+    /* Styles des cartes (header, jj) */
+    header, .jj {
+      width: 100%;
+      border-radius: 10px;
+      background-color: #00ff00; /* vert vif */
+      color: #ffffff;
+      text-align: center;
+      padding: 1em;
+      margin-bottom: 20px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Boutons */
+    button {
+      border: 3px double #000; /* réduction de l'épaisseur pour plus de finesse */
+      border-radius: 20px;
+      background-color: orange;
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Liste des membres */
+    ul {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    li {
+      display: inline-block;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    /* Animation de défilement (remplace <marquee>) */
+    .scrolling-text {
+      width: 100%;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 0;
+      margin-top: 20px;
+    }
+
+    .scrolling-text h3 {
+      color: red;
+      display: inline-block;
+      white-space: nowrap;
+      animation: scroll-left 15s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      .sto {
+        height: 60px;
+        width: 60px;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      button {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .dark {
+        padding: 15px;
+        font-size: 14px;
+      }
+
+      .sto {
+        height: 50px;
+        width: 50px;
+      }
+
+      h1, h2, h5 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Section sombre avec logo et titre -->
+    <section class="dark">
+      <div class="tt">
+        <img class="sto" src="ocj.jpeg" alt="Logo OCJ">
+        
+        <h5 style="color: white;">Organisation des Chansons des Jeunes</h5>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <header>
+      <nav>
+        <a href="Od.html"><button>Mon Cv</button></a>
+      </nav>
+    </header>
+
+    <!-- Cartes d'information -->
+    <header>
+      <section class="jj">
+        <h1 style="color:#ffffff;">Je suis l'un de l'équipe du groupe OCJ</h1>
+      </section>
+    </header>
+
+    <header>
+      <div class="jj">
+        <h2 style="color:#ffffff;">Nous avons créé ce site pour télécharger de la musique</h2>
+      </div>
+    </header>
+
+    <header>
+      <div class="jj">
+        <h5 style="color:#ffffff;">Notre groupe est composé de :</h5>
+        <ul>
+          <li>Odilon</li>
+          <li>Cédric</li>
+          <li>Jennyh</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Animation de texte (remplace marquee) -->
+    <div class="scrolling-text">
+      <h3>Je vous remercie pour votre visite, surtout pour la musique que vous téléchargerez !</h3>
+    </div>
+  </div>
+</body>
+</html>

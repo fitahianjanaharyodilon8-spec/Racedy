@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Télécharger les musiques</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>💜Classement du CEIS💝</h1>
+        <p>Téléchargez les meilleures musiques de CEIS.</p>
+    </header>
+    <main>
+        <section class="chansons">
+            <!-- Liste des chansons ici -->
+        </section>
+    </main>
+</body>
+</html>
+<style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(145deg, #fad0f7 0%, #f4c8f4 100%);
+            /* jolie touche #f4f4 améliorée */
+            color: #1e1e2f;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === HEADER (responsive) === */
+        header {
+            background: blue;
+            color: #f3d9fa;
+            text-align: center;
+            padding: 2rem 1.2rem;
+            border-bottom: 5px solid #b91372;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: clamp(1.8rem, 8vw, 3rem);
+            letter-spacing: 2px;
+            word-break: break-word;
+            background: linear-gradient(135deg, #ffb6f0, #c37df2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: clamp(1rem, 4vw, 1.4rem);
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            backdrop-filter: blur(2px);
+
+        }
+
+        /* === MAIN — conteneur central === */
+        main {
+            max-width: 1400px;
+            width: 90%;
+            margin: 2rem auto;
+            flex: 1;
+        }
+
+        /* === TITRES ARTISTES (Séparateurs) === */
+        .artiste-titre {
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
+            margin: 2.5rem 0 1.2rem 0;
+            padding-left: 0.5rem;
+            border-left: 12px solid #b91372;
+            background: linear-gradient(to right, #fbe4ff, transparent);
+            padding: 0.6rem 1rem;
+            border-radius: 0 40px 40px 0;
+            color: #2d0a31;
+            text-shadow: 2px 2px 0 #f3c5ff;
+            font-weight: 700;
+        }
+
+        /* === GRILLE PRINCIPALE DES CHANSONS (responsive) === */
+        .chansons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        /* === CARTE D'UNE CHANSON (responsive) === */
+        .chanson {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            border: 2px solid #f1b2f0;
+            border-radius: 28px;
+            padding: 1.5rem 1.2rem 1.8rem;
+            box-shadow: 0 20px 25px -12px rgba(160, 0, 120, 0.5);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .chanson:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 30px -8px #a13d8f;
+            background: white;
+        }
+
+        .chanson h2 {
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            font-weight: 700;
+            color: #120013;
+            text-align: center;
+            word-break: break-word;
+            background: #ffd6f5;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            margin: 0 auto 0.2rem;
+            border: 1px solid #d85ec5;
+        }
+
+        /* lecteur audio responsive */
+        audio {
+            width: 100%;
+            height: 45px;
+            border-radius: 50px;
+            outline: none;
+            margin: 0.2rem 0;
+        }
+
+        /* bouton téléchargement stylé */
+        .btn-telecharger {
+            background: #b91372;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            padding: 0.9rem 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            box-shadow: 0 6px 0 #640b40;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-telecharger:hover {
+            background: #9f0f61;
+            box-shadow: 0 3px 0 #3f0829;
+            transform: translateY(3px);
+            border-color: #ffb0ea;
+        }
+
+        /* le lien autour du bouton (pas de soulignement) */
+        a {
+            text-decoration: none;
+            display: block;
+        }
+
+        /* petits ajustements pour mobile */
+        @media (max-width: 500px) {
+            .chansons {
+                grid-template-columns: 1fr; /* une seule colonne */
+            }
+            header p {
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+            }
+            .artiste-titre {
+                font-size: 2rem;
+            }
+        }
+
+        /* adaptation tablettes */
+        @media (min-width: 501px) and (max-width: 850px) {
+            .chansons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* footer ou espace optionnel (rien de prévu, mais sympa) */
+        .credit {
+            text-align: center;
+            margin: 2rem 0 1rem;
+            font-style: italic;
+            color: #4d194d;
+        }
+        </style>
+   </section>
+  </main>
+  </body> 
+    
+   <main>
+        
+       <section class="chansons">
+    <div class="chanson"> 
+        <h2>Ceis Destinie</h2>
+        <audio controls>
+            <source src="Destinie.mp3" type="audio/mpeg">
+        </audio>
+        <a href="Destinie.mp3" download>
+            <button class="btn-telecharger">Télécharger</button>
+        </a>
+        
+        </div>
+   </section>
+  </main>
+  </body> 
+    
+   <main>
+        
+        
+        
+        <section class="chansons">
+    <div class="chanson">
+    <h2>Ceis Kiriko</h2>
+        <audio controls>
+            <source src="Kiriko.mp3" type="audio/mpeg">
+        </audio>
+        <a href="Kiriko.mp3" download>
+            <button class="btn-telecharger">Télécharger</button>
+        </a>
+        </div>
+   </section>
+  </main>
+  </body> 
+    
+   <main>
+        
+        
+        
+        <section class="chansons">
+    <div class="chanson">
+        
+       <h2> Ceis Jennifer</h2>
+        <audio controls>
+            <source src="Jennifer.mp3" type="audio/mpeg">
+        </audio>
+        <a href="Jennifer.mp3" download>
+            <button class="btn-telecharger">Télécharger</button>
+        </a>
+        </div>
+   </section>
+  </main>
+  </body> 
+    
+   <main>
+        
+        
+        <section class="chansons">
+    <div class="chanson">
+        
+         <h2>Ceis Tabac</h2>
+        <audio controls>
+            <source src="Tabac.mp3" type="audio/mpeg">
+        </audio>
+        <a href="Tabac.mp3" download>
+            <button class="btn-telecharger">Télécharger</button>
+        </a>
+        </div>
+   </section>
+  </main>
+  </body> 
+    
+   <main>
+        
+        
+        <section class="chansons">
+    <div class="chanson">
+        
+         <h2>Ceis Pataty</h2>
+        <audio controls>
+            <source src="Patati.mp3" type="audio/mpeg">
+        </audio>
+        <a href="Patati.mp3" download>
+            <button class="btn-telecharger">Télécharger</button>
+        </a>
+        </div>
+   </section>
+  </main>
+  </body> 
+        </html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organisation des Chansons de la Jeunesse</title>
+  <style>
+    /* RESET & BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background-color:#ffb6f0;
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* EN-TÊTE AVEC LOGO */
+    .logo-container {
+      text-align: center;
+      padding: 20px 10px 10px;
+      background-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(5px);
+      border-bottom: 2px solid cadetblue;
+    }
+
+    .logo {
+      max-width: 100%;
+      height: auto;
+      width: 400px;
+      border-radius: 10px;
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto;
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(3px);
+      border-radius: 30px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* HEADER (titre + navigation) */
+    .page-header {
+      background-color: cadetblue;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 15px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .page-header h2 {
+      color: white;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .nav-link {
+      background-color: white;
+      color: cadetblue;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 25px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      font-size: 1.1rem;
+    }
+
+    .nav-link:hover {
+      background-color: transparent;
+      color: white;
+      border-color: white;
+      transform: scale(1.05);
+    }
+
+    /* TITRE PRINCIPAL */
+    h1 {
+      color: #000080; /* Blue foncé */
+      text-align: center;
+      font-size: 2rem;
+      margin: 30px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px dashed cadetblue;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* SECTIONS ARTISTES */
+    .artistes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .carte-artiste {
+      background-color: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .carte-artiste:hover {
+      transform: translateY(-8px);
+    }
+
+    .carte-artiste h3 {
+      padding: 15px;
+      margin: 0;
+      font-size: 1.8rem;
+      text-align: center;
+      color: white;
+      background-color: lightseagreen;
+      border-bottom: 3px solid cadetblue;
+    }
+
+    /* Couleurs spécifiques pour chaque artiste (conservées) */
+    .carte-artiste.cedric h3 {
+      background-color: #0000ff; /* Blue */
+      color: white;
+    }
+
+    .carte-artiste.odilon h3 {
+      background-color: #7cfc00; /* LawnGreen */
+      color: #000;
+    }
+
+    .carte-artiste.jenny h3 {
+      background-color: #ff0000; /* Red */
+      color: white;
+    }
+
+    .carte-contenu {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .carte-contenu p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .btn-musique {
+      display: inline-block;
+      background-color: cadetblue;
+      color: white;
+      text-decoration: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-musique:hover {
+      background-color: #2e4b4f;
+      transform: scale(1.05);
+    }
+
+    /* PIED DE PAGE */
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 15px;
+      background-color: cadetblue;
+      color: white;
+      border-radius: 0 0 20px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE DESIGN (amélioration mobile) */
+    @media screen and (max-width: 768px) {
+      main {
+        width: 95%;
+        padding: 15px;
+      }
+
+      .page-header h2 {
+        font-size: 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+        letter-spacing: 1px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-link {
+        width: 80%;
+        text-align: center;
+      }
+
+      .carte-artiste h3 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .logo {
+        width: 90%;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .carte-contenu p {
+        font-size: 1rem;
+      }
+
+      .btn-musique {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-container">
+    <img src="Log.jpeg" alt="Logo de l'organisation" class="logo">
+  </div>
+
+  <main>
+    <header class="page-header">
+      <h2>Mon profil</h2>
+      <div class="nav-links">
+        <a href="Pr.html" class="nav-link">Cedric
+        
+    </a>
+        <a href="ACT.html" class="nav-link">Odilon</a>
+        <a href="J.html" class="nav-link">Jenny</a>
+      </div>
+    </header>
+
+    <h1>ORGANISATION DES CHANSONS DE LA JEUNESSE</h1>
+
+    <div class="artistes-grid">
+      <!-- Cedric -->
+      <article class="carte-artiste cedric">
+        <h3>OCJ</h3>
+        <div class="carte-contenu">
+          <p>Musique</p>
+          <a href="Kal.html" class="btn-musique"> musiques</a>
+        </div>
+      </article>
+
+    
+
+    <footer>
+      <p>&copy; 2025 - Organisation des Chansons de la Jeunesse. Tous droits réservés.</p>
+    </footer>
+  </main>
+</body>
+</html>

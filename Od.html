@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odilon FITAHIANJANAHARISOA - Développeur web</title>
+    <style>
+        /* Variables et réinitialisation */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.25rem; /* utilisation de rem pour une meilleure scalabilité */
+        }
+
+        /* Profil header */
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            border-bottom: 5px solid #f0f00f;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .profile-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.625rem;
+        }
+
+        .profile-header .title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            margin: 1.875rem 0;
+            padding: 1.875rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #e8491d;
+            border-bottom: 3px solid #e8491d;
+            padding-bottom: 0.625rem;
+            margin-bottom: 1.5625rem;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: #2c3e50;
+            margin: 1.25rem 0 0.625rem;
+            font-size: 1.3rem;
+        }
+
+        .date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 0.625rem;
+            font-style: italic;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        ul li {
+            margin-bottom: 0.625rem;
+            padding-left: 1.5625rem;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "▹";
+            color: #e8491d;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Grille compétences */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 0.9375rem;
+            border-radius: 8px;
+        }
+
+        .skill-category h4 {
+            color: #e8491d;
+            margin-bottom: 0.625rem;
+        }
+
+        /* Tableau langues : amélioration responsive */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.25rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .langues-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 300px; /* assure un affichage minimal correct */
+        }
+
+        .langues-table th {
+            background: #e8491d;
+            color: white;
+            padding: 0.75rem;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .langues-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #ddd;
+            white-space: nowrap;
+        }
+
+        .langues-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Sur mobile, on peut autoriser le texte à passer à la ligne si nécessaire */
+        @media (max-width: 480px) {
+            .langues-table td, 
+            .langues-table th {
+                white-space: normal;
+                font-size: 0.9rem;
+                padding: 0.5rem;
+            }
+        }
+
+        /* Formulaire contact */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3125rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit; /* hérite de la police du body */
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e8491d;
+        }
+
+        .btn {
+            background: #e8491d;
+            color: white;
+            padding: 0.75rem 1.875rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+            width: auto;
+        }
+
+        .btn:hover {
+            background: #c73d12;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.25rem;
+            background: #2c3e50;
+            color: white;
+            margin-top: 2.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-header h1 {
+                font-size: 2rem;
+            }
+
+            .profile-header .title {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 1.25rem;
+                margin: 1.25rem 0;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 0.9375rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .profile-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .profile-header .title {
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+
+            .container {
+                padding: 0 0.9375rem;
+            }
+
+            section {
+                padding: 0.9375rem;
+            }
+
+            .btn {
+                width: 100%; /* le bouton prend toute la largeur sur mobile */
+                text-align: center;
+            }
+        }
+
+        /* Amélioration de l'accessibilité : focus visible */
+        a:focus, button:focus, input:focus, textarea:focus {
+            outline: 2px solid #e8491d;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête profil -->
+    <header class="profile-header">
+        <div class="container">
+            <!-- Correction du texte alternatif pour l'image -->
+            <img src="Odilon.jpg" alt="Photo de profil d'Odilon FITAHIANJANAHARISOA" class="profile-img">
+            <h1>FITAHIANJANAHARISOA Odilon</h1>
+            <p class="title">Développeur web passionné • Rigoureux • Dynamique</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Profil professionnel -->
+        <section>
+            <h2>Profil professionnel</h2>
+            <p>Développeur web motivé, aimant résoudre des problèmes complexes et créer des expériences utilisateur intuitives. Toujours en apprentissage, rigoureux et dynamique.</p>
+        </section>
+
+        <!-- Expérience professionnelle -->
+        <section>
+            <h2>Expérience professionnelle</h2>
+            <article>
+                <h3>Stagiaire développeur web - Entreprise Ftjh</h3>
+                <p class="date">19 Mai - 12 Septembre 2024</p>
+                <ul>
+                    <li>Création de pages HTML/CSS responsives</li>
+                    <li>Mise en place de formulaires de contact</li>
+                    <li>Participation aux réunions d'équipe</li>
+                </ul>
+            </article>
+            <article>
+                <h3>Projet Personnel - Portfolio en ligne</h3>
+                <p class="date">12 Septembre - 23 Décembre 2024</p>
+                <ul>
+                    <li>Conception de l'architecture du site</li>
+                    <li>Développement front-end avec HTML, CSS et JavaScript</li>
+                    <li>Optimisation SEO et performance</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Formation -->
+        <section>
+            <h2>Formation</h2>
+            <article>
+                <h3>Bachelier Informatique - Université Akamasoa</h3>
+                <p class="date">2025 - 2027</p>
+                <h4>Modules principaux :</h4>
+                <ul>
+                    <li>Programmation orientée objet</li>
+                    <li>Développement web</li>
+                    <li>Bases de données</li>
+                </ul>
+                <h4>Projets académiques :</h4>
+                <ul>
+                    <li>Site e-commerce fictif</li>
+                    <li>Gestionnaire de tâches en ligne</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Compétences techniques -->
+        <section>
+            <h2>Compétences techniques</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Langages</h4>
+                    <ul>
+                        <li>HTML5 / CSS3</li>
+                        <li>JavaScript</li>
+                        <li>Python</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Frameworks</h4>
+                    <ul>
+                        <li>Bootstrap</li>
+                        <li>Django (bases)</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Outils</h4>
+                    <ul>
+                        <li>VS Code</li>
+                        <li>Acode</li>
+                        <li>AnWriter Free</li>
+                        <li>Git (bases)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Langues -->
+        <section>
+            <h2>Langues</h2>
+            <!-- Ajout d'un conteneur pour rendre le tableau scrollable horizontalement sur mobile -->
+            <div class="table-responsive">
+                <table class="langues-table">
+                    <thead>
+                        <tr>
+                            <th>Langue</th>
+                            <th>Niveau</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Malagasy</td>
+                            <td>Avancé</td>
+                        </tr>
+                        <tr>
+                            <td>Français</td>
+                            <td>Langue maternelle</td>
+                        </tr>
+                        <tr>
+                            <td>Anglais</td>
+                            <td>Intermédiaire</td>
+                        </tr>
+                        <tr>
+                            <td>Italien</td>
+                            <td>Intermédiaire</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section>
+            <h2>Contactez-moi</h2>
+            <form class="contact-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+                </div>
+                <div class="form-group">
+                    <label for="prenom">Prénom</label>
+                    <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Votre message..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Envoyer</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 FITAHIANJANAHARISOA Odilon. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
